@@ -91,6 +91,3 @@ Internal links don't reload the page. `assets/site.js` fetches the next page, sw
 - **App icon:** the diamond on the cream fade (`#F0E6C8` to `#FFFDF7`), square with no transparency. `apple-touch-icon.png` is 180, `assets/icons/` has 192, 512 and a maskable 512. The diamond sits inside the center safe zone.
 - **Share images:** `assets/og/<page>.jpg`, 1200x630, one per page, mapped in `OG_IMAGES` in `build.py`. Layout: wordmark top left, numbered eyebrow, big title, one line of copy, URL with an ember rule at the bottom, and a real screenshot (browser frame or phone frame) on the right. Builds uses the dark palette. New pages fall back to `home.jpg` until they get their own.
 
-## Portfolio demo pages
-
-Work demos that live on this site sit under `/portfolio/<name>/` (first one: `/portfolio/meta-leads/`). Each page: hero with a breadcrumb eyebrow back to Portfolio, a shaded three-box story (problem, what I built, goal), the live demo in one bordered app panel, then a shaded "rules" or "how it works" section. Demo logic goes in its own `assets/<name>.js`, exposed as a `window.wa...` function that `waInitPage()` calls, so it works after a page swap. Demos mirror the layout of the real tool, with fake data only.
