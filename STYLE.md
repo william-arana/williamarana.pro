@@ -93,4 +93,4 @@ Internal links don't reload the page. `assets/site.js` fetches the next page, sw
 
 ## Portfolio demo pages
 
-Work demos that live on this site sit under `/portfolio/<name>/` (first one: `/portfolio/meta-leads/`). Each page: hero with a breadcrumb eyebrow back to Portfolio, a shaded three-box story (problem, what I built, goal), the live demo in one bordered app panel, then a shaded "rules" or "how it works" section. Demo logic goes in its own `assets/<name>.js`, exposed as a `window.wa...` function that `waInitPage()` calls, so it works after a page swap. Demo state saves per browser with a Reset demo button. Fake data only.
+Work demos that live on this site sit under `/portfolio/<name>/` (first one: `/portfolio/meta-leads/`). Each page: hero with a breadcrumb eyebrow back to Portfolio, a shaded three-box story (problem, what I built, goal), the live demo in one bordered app panel, then a shaded "rules" or "how it works" section. Demo logic goes in its own `assets/<name>.js`, exposed as a `window.wa...` function that `waInitPage()` calls, so it works after a page swap. Demos mirror the layout of the real tool, with fake data only.
