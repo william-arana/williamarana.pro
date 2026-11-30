@@ -28,6 +28,7 @@ NAV = [
 PAGES = {
     "index.html": ("/", "William Arana", "William Arana, SDR in Santa Ana, CA, building sales tools with Claude.", "/"),
     "portfolio.html": ("/portfolio/", "Portfolio · William Arana", "SDR work samples: day board, prospect page, end of day review and more.", "/portfolio/"),
+    "meta-leads.html": ("/portfolio/meta-leads/", "Meta lead re-engage list · William Arana", "A live demo of my Meta lead re-engage list: untouched HVAC leads scored, sorted and grouped by time zone. Made-up demo data.", "/portfolio/"),
     "gameday.html": ("/gameday/", "GameDay · William Arana", "GameDay_stats, a fantasy football stats site at thegameday.zone.", "/gameday/"),
     "dreamstate.html": ("/dreamstate/", "Dreamstate · William Arana", "DS Companion, a fan site for Dreamstate SoCal 2026.", "/dreamstate/"),
     "builds.html": ("/builds/", "Builds · William Arana", "PhonePad, a floating Shorts player and Chrome extensions: small tools I built instead of paying for them.", "/builds/"),
@@ -39,6 +40,7 @@ PAGES = {
 OG_IMAGES = {
     "/": "home",
     "/portfolio/": "portfolio",
+    "/portfolio/meta-leads/": "portfolio",
     "/gameday/": "gameday",
     "/dreamstate/": "dreamstate",
     "/builds/": "builds",
@@ -131,6 +133,7 @@ def render(body, path, title, desc, active):
 {THEME_INIT}
 <script src="/assets/site.js" defer></script>
 <script src="/assets/fidget.js" defer></script>
+<script src="/assets/meta-leads.js" defer></script>
 </head>
 <body>
 {header(active)}

@@ -31,6 +31,7 @@
 // Suggestions box: opens the visitor's email app with the note filled in.
 // Wired on every page load, including pages swapped in by the router below.
 function waInitPage() {
+  if (window.waMetaLeads) window.waMetaLeads();
   var f = document.getElementById("suggest");
   if (!f || f.dataset.wired) return;
   f.dataset.wired = "1";
