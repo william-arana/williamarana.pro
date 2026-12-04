@@ -7,7 +7,9 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ } }
-  var state = Object.assign({ style: "julia", gravity: true, wander: false, on: true, auto: true, x: null, y: null }, load());
+  var state = Object.assign({ style: "julia", gravity: true, wander: true, on: true, auto: true, x: null, y: null }, load());
+  // Auto movement became the default in v2. Turn it on once for browsers that saved the old default; after that their choice sticks.
+  if (state.v !== 2) { state.wander = true; state.v = 2; save(); }
   if (state.style !== "shards") state.style = "julia";
 
   var easeIO = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
