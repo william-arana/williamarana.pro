@@ -97,7 +97,7 @@ FOOTER = """<footer class="site-footer"><div class="wrap">
   <nav aria-label="Contact">
     <a href="https://github.com/william-arana" rel="me">GitHub</a>
     <a href="https://www.linkedin.com/in/williamarana" rel="me">LinkedIn</a>
-    <a href="mailto:wa@williamarana.pro">Email</a>
+    <a href="mailto:wa@williamarana.pro">wa@williamarana.pro</a>
   </nav>
 </div></footer>"""
 
@@ -136,11 +136,13 @@ def render(body, path, title, desc, active):
 <script src="/assets/fidget.js" defer></script>
 </head>
 <body>
+<!--email_off-->
 {header(active)}
 <main id="main">
 {body.strip()}
 </main>
 {FOOTER}
+<!--/email_off-->
 </body>
 </html>
 """
