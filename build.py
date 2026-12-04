@@ -17,6 +17,7 @@ SITE = "https://williamarana.pro"
 
 NAV = [
     ("Home", "/"),
+    ("About", "/about/"),
     ("Portfolio", "/portfolio/"),
     ("GameDay", "/gameday/"),
     ("Dreamstate", "/dreamstate/"),
@@ -27,6 +28,7 @@ NAV = [
 # source file in pages/  ->  (url path, <title>, meta description, active nav href)
 PAGES = {
     "index.html": ("/", "William Arana", "William Arana, SDR in Santa Ana, CA, building sales tools with Claude.", "/"),
+    "about.html": ("/about/", "About · William Arana", "Who William Arana is: how he thinks, what he does in sales, why he builds, and what he cares about.", "/about/"),
     "portfolio.html": ("/portfolio/", "Portfolio · William Arana", "SDR work samples: day board, prospect page, end of day review and more.", "/portfolio/"),
     "gameday.html": ("/gameday/", "GameDay · William Arana", "GameDay_stats, a fantasy football stats site at thegameday.zone.", "/gameday/"),
     "dreamstate.html": ("/dreamstate/", "Dreamstate · William Arana", "DS Companion, a fan site for Dreamstate SoCal 2026.", "/dreamstate/"),
