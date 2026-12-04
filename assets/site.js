@@ -3,19 +3,29 @@
   var KEY = "wa-theme", root = document.documentElement;
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* storage blocked, still works for this visit */ } }
   function apply(t) { if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme"); }
+  // Primary color is remembered per theme. Defaults: Forest in light, Ember in dark.
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function primaryFor(t) { return get("wa-primary-" + t) || (t === "light" ? get("wa-primary") : null) || (t === "dark" ? "ember" : "forest"); }
+  function applyPrimary(p) { if (p === "ember") root.setAttribute("data-primary", "ember"); else root.removeAttribute("data-primary"); }
+  function theme() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
   document.addEventListener("DOMContentLoaded", function () {
     var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
     document.querySelectorAll('input[name="site-theme"]').forEach(function (r) {
       r.checked = r.value === cur;
-      r.addEventListener("change", function () { if (r.checked) { apply(r.value); save(r.value); } });
+      r.addEventListener("change", function () {
+        if (!r.checked) return;
+        apply(r.value); save(r.value);
+        var p = primaryFor(r.value); applyPrimary(p);
+        document.querySelectorAll('input[name="site-primary"]').forEach(function (q) { q.checked = q.value === p; });
+      });
     });
     var pri = root.getAttribute("data-primary") === "ember" ? "ember" : "forest";
     document.querySelectorAll('input[name="site-primary"]').forEach(function (r) {
       r.checked = r.value === pri;
       r.addEventListener("change", function () {
         if (!r.checked) return;
-        if (r.value === "ember") root.setAttribute("data-primary", "ember"); else root.removeAttribute("data-primary");
-        try { localStorage.setItem("wa-primary", r.value); } catch (e) { /* storage blocked */ }
+        applyPrimary(r.value);
+        try { localStorage.setItem("wa-primary-" + theme(), r.value); } catch (e) { /* storage blocked */ }
       });
     });
     var cog = document.getElementById("settings-cog"), panel = document.getElementById("settings-panel");

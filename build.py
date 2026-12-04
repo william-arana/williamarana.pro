@@ -49,8 +49,9 @@ OG_IMAGES = {
 
 # Runs before paint so a saved dark choice doesn't flash light first.
 THEME_INIT = (
-    "<script>try{var d=document.documentElement;if(localStorage.getItem('wa-theme')==='dark')d.setAttribute('data-theme','dark');"
-    "if(localStorage.getItem('wa-primary')==='ember')d.setAttribute('data-primary','ember')}catch(e){}</script>"
+    "<script>try{var d=document.documentElement,s=localStorage,k=s.getItem('wa-theme')==='dark';if(k)d.setAttribute('data-theme','dark');"
+    "var p=s.getItem(k?'wa-primary-dark':'wa-primary-light')||(k?'':s.getItem('wa-primary'))||(k?'ember':'forest');"
+    "if(p==='ember')d.setAttribute('data-primary','ember')}catch(e){}</script>"
 )
 
 
