@@ -97,7 +97,7 @@ FOOTER = """<footer class="site-footer"><div class="wrap">
   <nav aria-label="Contact">
     <a href="https://github.com/william-arana" rel="me">GitHub</a>
     <a href="https://www.linkedin.com/in/williamarana" rel="me">LinkedIn</a>
-    <a href="mailto:wa@williamarana.pro">wa@williamarana.pro</a>
+    <a href="mailto:wa@williamarana.pro">Email</a>
   </nav>
 </div></footer>"""
 
