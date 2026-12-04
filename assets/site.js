@@ -40,7 +40,15 @@
 
 // Suggestions box: opens the visitor's email app with the note filled in.
 // Wired on every page load, including pages swapped in by the router below.
+// The email address is put together here so it never appears whole in the page source,
+// where spam bots look for it. Links marked data-email get a mailto; data-email-text also shows it.
+function waEmail() { return ["wa", String.fromCharCode(64), "williamarana", ".", "pro"].join(""); }
 function waInitPage() {
+  var addr = waEmail();
+  document.querySelectorAll("[data-email]").forEach(function (a) {
+    a.setAttribute("href", "mailto:" + addr);
+    if (a.hasAttribute("data-email-text")) a.textContent = addr;
+  });
   var f = document.getElementById("suggest");
   if (!f || f.dataset.wired) return;
   f.dataset.wired = "1";
@@ -49,7 +57,7 @@ function waInitPage() {
     var el = f.elements, type = el["type"].value, msg = el["msg"].value.trim(), name = el["name"].value.trim();
     if (!msg) return;
     var body = msg + (name ? "\n\n- " + name : "");
-    location.href = "mailto:" + f.getAttribute("data-to") +
+    location.href = "mailto:" + addr +
       "?subject=" + encodeURIComponent("Site suggestion: " + type) +
       "&body=" + encodeURIComponent(body);
   });
