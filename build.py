@@ -7,6 +7,7 @@ live in one place. No dependencies beyond the Python standard library.
 
     python3 build.py          # writes ./public
 """
+import hashlib
 import html
 import shutil
 from pathlib import Path
@@ -105,6 +106,10 @@ FOOTER = """<footer class="site-footer"><div class="wrap">
 </div></footer>"""
 
 
+# Changes whenever the CSS or JS changes, so browsers and the page-swap router pick up new versions.
+ASSET_V = hashlib.sha1(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "fidget.js"))).hexdigest()[:10]
+
+
 def render(body, path, title, desc, active):
     canonical = SITE + (path if path != "/404.html" else "/")
     og_image = f"{SITE}/assets/og/{OG_IMAGES.get(path, 'home')}.jpg"
@@ -133,10 +138,10 @@ def render(body, path, title, desc, active):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 {THEME_INIT}
-<script src="/assets/site.js" defer></script>
-<script src="/assets/fidget.js" defer></script>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
+<script src="/assets/fidget.js?v={ASSET_V}" defer></script>
 </head>
 <body>
 {header(active)}

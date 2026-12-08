@@ -93,6 +93,10 @@ document.addEventListener("DOMContentLoaded", waInitPage);
       })
       .then(function (res) {
         var doc = new DOMParser().parseFromString(res.t, "text/html");
+        // New deploy (different CSS/JS version or header): load the page fully instead of swapping.
+        var ns = doc.querySelector('link[rel="stylesheet"]'), os = document.querySelector('link[rel="stylesheet"]');
+        var nh = doc.querySelector(".nav"), oh = document.querySelector(".nav");
+        if (!ns || !os || ns.getAttribute("href") !== os.getAttribute("href") || (nh && oh && nh.textContent !== oh.textContent)) { location.href = url.href; return; }
         var nm = doc.querySelector("main"), om = document.querySelector("main");
         if (!nm || !om) throw new Error("no main");
         var final = res.final; final.hash = url.hash;
