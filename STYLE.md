@@ -70,7 +70,7 @@ Implementation: the base fade is a `body::before` layer with `position: fixed` (
 - Every project explains the problem, the thought process, how it got built, and what's next.
 - **No em-dashes joining clauses.** Use a period, a comma or a colon.
 - Never mention Steady Leads or SoCal Pallet Co.
-- Leave the personal CRM and the Mac reset helper off the site for now. Selekt Collection lives on its own domain later.
+- Leave the personal CRM and the Mac reset helper off the site for now. Selekt Collection has its own page at /selekt/ and lives at selektcollection.com.
 - Work pages use fake demo data only. No real Nuve Home customers, leads or notes.
 - Don't write claims about data handling or terms compliance unless William asks for them.
 - Name on the site is "William Arana". Don't use "Bill" on the home page.
@@ -91,3 +91,7 @@ Internal links don't reload the page. `assets/site.js` fetches the next page, sw
 - **App icon:** the diamond on the cream fade (`#F0E6C8` to `#FFFDF7`), square with no transparency. `apple-touch-icon.png` is 180, `assets/icons/` has 192, 512 and a maskable 512. The diamond sits inside the center safe zone.
 - **Share images:** `assets/og/<page>.jpg`, 1200x630, one per page, mapped in `OG_IMAGES` in `build.py`. Layout: wordmark top left, numbered eyebrow, big title, one line of copy, URL with an ember rule at the bottom, and a real screenshot (browser frame or phone frame) on the right. Builds uses the dark palette. New pages fall back to `home.jpg` until they get their own.
 
+
+## Selekt Collection page
+
+The one place the site borrows another brand. `/selekt/` and the home page's 04 section use the label's oxblood `#4B1013`, blush `#EAD2CF` and the black bar from the SLKT mark. The bar runs across the hero and sits next to each section number. Pixel labels use Silkscreen and the hero uses Inter Tight 800, both self-hosted in `assets/showcase/selekt/` and only used on Selekt sections. Everything else (cream fade, shaded sections, cards, header, footer) stays the site's own. Say "a fair split" for artist pay, never a number. Track counts from his library are never shown.

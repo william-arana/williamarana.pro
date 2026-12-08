@@ -21,6 +21,7 @@ NAV = [
     ("Portfolio", "/portfolio/"),
     ("GameDay", "/gameday/"),
     ("Dreamstate", "/dreamstate/"),
+    ("Selekt", "/selekt/"),
     ("Builds", "/builds/"),
     ("Next", "/next/"),
 ]
@@ -32,6 +33,7 @@ PAGES = {
     "portfolio.html": ("/portfolio/", "Portfolio · William Arana", "SDR work samples: day board, prospect page, end of day review and more.", "/portfolio/"),
     "gameday.html": ("/gameday/", "GameDay · William Arana", "GameDay_stats, a fantasy football stats site at thegameday.zone.", "/gameday/"),
     "dreamstate.html": ("/dreamstate/", "Dreamstate · William Arana", "DS Companion, a fan site for Dreamstate SoCal 2026.", "/dreamstate/"),
+    "selekt.html": ("/selekt/", "Selekt Collection · William Arana", "Selekt Collection, my independent label in Los Angeles: weekly [SLKT] Picks, label showcases and artist bios at selektcollection.com.", "/selekt/"),
     "builds.html": ("/builds/", "Builds · William Arana", "PhonePad, a floating Shorts player and Chrome extensions: small tools I built instead of paying for them.", "/builds/"),
     "next.html": ("/next/", "Next · William Arana", "What I'm building next: published extensions, Mac apps, more sports and more events.", "/next/"),
     "404.html": ("/404.html", "Page not found · William Arana", "This page doesn't exist.", None),
@@ -43,6 +45,7 @@ OG_IMAGES = {
     "/portfolio/": "portfolio",
     "/gameday/": "gameday",
     "/dreamstate/": "dreamstate",
+    "/selekt/": "selekt",
     "/builds/": "builds",
     "/next/": "next",
 }
