@@ -2,6 +2,10 @@
 
 The source of truth for how this site looks and reads. Every new page follows it. Update it here when a decision changes.
 
+## Home and resume (since Dec 22, 2026)
+
+The home page is one simple page: who William is, what he's done, what he brings. Short copy, AI work first, no overexplaining. `pages/index.html` and `pages/resume.html` are complete pages with their own CSS, using the same palette. Rules below about numbered story sections describe the older inner pages (GameDay, Dreamstate, Selekt, Builds, Next), which stay up but aren't in the menu. No fidget toy anywhere.
+
 ## Feel
 
 Deep forest and warm, yellow-leaning off-white. Calm, outdoorsy, professional. Two background layers:
@@ -75,13 +79,9 @@ Implementation: the base fade is a `body::before` layer with `position: fixed` (
 - Don't write claims about data handling or terms compliance unless William asks for them.
 - Name on the site is "William Arana". Don't use "Bill" on the home page.
 
-## Fidget toy
-
-A kaleidoscope toy (`assets/fidget.js`) on every page, parked in the bottom-left corner of the browser window. Settings sit behind the cog in the header: show or hide the toy, version 1 (Shards, default) or version 2 (Julia mirror), auto mode (an endless fractal-style zoom that reveals new shapes on its own), and "Enable movement". With movement on you can drag and throw it anywhere on screen. It slows down, bounces off the edges and stays where it stops. With movement off it parks back in the bottom-left corner. Light and dark mode live in the same panel, under Appearance. Defaults: version 2 (Julia mirror) with auto mode on, Enable movement on, auto movement on. Appearance also has a primary color choice: Forest or Ember. The choice is remembered separately for light and dark: Forest is the default in light, Ember is the default in dark. Ember swaps the orange in as the main accent and the green in as the small accent, and recolors the toy to match. "Auto movement" makes it wander the screen like it is alive: it cruises, pauses, darts, leans into turns, breathes and steers away from edges. Clicks morph the pattern: shapes glide to new spots, colors blend, and each shape dips small at the midpoint where it changes form. No crossfades. Choices are saved per browser.
-
 ## Page changes
 
-Internal links don't reload the page. `assets/site.js` fetches the next page, swaps `<main>`, the title and the nav highlight, and updates the URL, so the header, settings and fidget toy keep running with no interruption. Back/forward, anchors and new-tab clicks work as normal, and any failure falls back to a regular page load. Anything a page needs to set up (like the suggestions form) goes in `waInitPage()` so it runs after each swap.
+Internal links don't reload the page. `assets/site.js` fetches the next page, swaps `<main>`, the title and the nav highlight, and updates the URL, so the header, and settings keep running with no interruption. Back/forward, anchors and new-tab clicks work as normal, and any failure falls back to a regular page load. Anything a page needs to set up (like the suggestions form) goes in `waInitPage()` so it runs after each swap.
 
 
 ## Icons and share images

@@ -65,7 +65,7 @@ function waInitPage() {
 document.addEventListener("DOMContentLoaded", waInitPage);
 
 // Seamless page changes: internal links swap only <main>, the title and the nav state,
-// so the header, settings and fidget toy keep running without a reload.
+// so the header, and settings keep running without a reload.
 (function () {
   if (!window.fetch || !history.pushState) return;
   var busy = null;
