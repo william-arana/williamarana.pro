@@ -17,21 +17,21 @@ OUT = ROOT / "public"
 SITE = "https://williamarana.pro"
 
 NAV = [
-    ("Home", "/"),
-    ("About", "/about/"),
-    ("Portfolio", "/portfolio/"),
-    ("GameDay", "/gameday/"),
-    ("Dreamstate", "/dreamstate/"),
-    ("Selekt", "/selekt/"),
-    ("Builds", "/builds/"),
-    ("Next", "/next/"),
+    ("Work", "/#work"),
+    ("What I bring", "/#bring"),
+    ("Experience", "/#jobs"),
+    ("Resume", "/resume/"),
 ]
+
+# Complete HTML pages with their own header and CSS. Copied as they are, not wrapped in the shared layout.
+# The resume PDF (assets/resume/) comes from the Word resume template, so remake it after editing resume.html.
+FULL_PAGES = {
+    "index.html": "index.html",
+    "resume.html": "resume/index.html",
+}
 
 # source file in pages/  ->  (url path, <title>, meta description, active nav href)
 PAGES = {
-    "index.html": ("/", "William Arana", "William Arana, SDR in Santa Ana, CA, building sales tools with Claude.", "/"),
-    "about.html": ("/about/", "About · William Arana", "Who William Arana is: how he thinks, what he does in sales, why he builds, and what he cares about.", "/about/"),
-    "portfolio.html": ("/portfolio/", "Portfolio · William Arana", "SDR work samples: day board, prospect page, end of day review and more.", "/portfolio/"),
     "gameday.html": ("/gameday/", "GameDay · William Arana", "GameDay_stats, a fantasy football stats site at thegameday.zone.", "/gameday/"),
     "dreamstate.html": ("/dreamstate/", "Dreamstate · William Arana", "DS Companion, a fan site for Dreamstate SoCal 2026.", "/dreamstate/"),
     "selekt.html": ("/selekt/", "Selekt Collection · William Arana", "Selekt Collection, my independent label in Los Angeles: weekly [SLKT] Picks, label showcases and artist bios at selektcollection.com.", "/selekt/"),
@@ -42,8 +42,6 @@ PAGES = {
 
 # Share image (assets/og/<name>.jpg, 1200x630) per page. Anything not listed uses home.
 OG_IMAGES = {
-    "/": "home",
-    "/portfolio/": "portfolio",
     "/gameday/": "gameday",
     "/dreamstate/": "dreamstate",
     "/selekt/": "selekt",
@@ -67,7 +65,7 @@ def header(active):
     return (
         '<a class="skip" href="#main">Skip to content</a>\n'
         '<header class="site-header"><div class="wrap">\n'
-        '  <a class="brand" href="/"><span>William Arana&#39;s</span><em>Projects</em></a>\n'
+        '  <a class="brand" href="/"><span>William Arana</span></a>\n'
         f'  <nav class="nav" aria-label="Main">{"".join(links)}</nav>\n'
         '  <button id="settings-cog" class="cog" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel" title="Settings">'
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/>'
@@ -80,16 +78,6 @@ def header(active):
         '      <p class="set-sub">Primary color</p>\n'
         '      <div class="seg"><label><input type="radio" name="site-primary" value="forest"><i class="sw sw-forest"></i> Forest</label>'
         '<label><input type="radio" name="site-primary" value="ember"><i class="sw sw-ember"></i> Ember</label></div></fieldset>\n'
-        '    <fieldset><legend>Fidget toy</legend>\n'
-        '      <label class="set-row"><input type="checkbox" name="fidget-on"> Show the toy</label>\n'
-        '      <p class="set-sub">Version</p>\n'
-        '      <label class="set-row"><input type="radio" name="fidget-style" value="shards"> 1 · Shards</label>\n'
-        '      <label class="set-row"><input type="radio" name="fidget-style" value="julia"> 2 · Julia mirror</label>\n'
-        '      <label class="set-row set-sep"><input type="checkbox" name="fidget-auto"> Auto mode</label>\n'
-        '      <p class="set-help">Slowly zooms in and reveals new shapes on its own, like a fractal zoom video.</p>\n'
-        '      <label class="set-row set-sep"><input type="checkbox" name="fidget-gravity"> Enable movement</label>\n'
-        '      <label class="set-row"><input type="checkbox" name="fidget-wander"> Auto movement</label>\n'
-        '    </fieldset>\n'
         '  </div>\n'
 
         "</div></header>"
@@ -101,18 +89,18 @@ FOOTER = """<footer class="site-footer"><div class="wrap">
   <nav aria-label="Contact">
     <a href="https://github.com/william-arana" rel="me">GitHub</a>
     <a href="https://www.linkedin.com/in/williamarana" rel="me">LinkedIn</a>
-    <a data-email href="/about/">Email</a>
+    <a data-email href="/#contact">Email</a>
   </nav>
 </div></footer>"""
 
 
 # Changes whenever the CSS or JS changes, so browsers and the page-swap router pick up new versions.
-ASSET_V = hashlib.sha1(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js", "fidget.js"))).hexdigest()[:10]
+ASSET_V = hashlib.sha1(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js"))).hexdigest()[:10]
 
 
 def render(body, path, title, desc, active):
     canonical = SITE + (path if path != "/404.html" else "/")
-    og_image = f"{SITE}/assets/og/{OG_IMAGES.get(path, 'home')}.jpg"
+    og_image = f"{SITE}/assets/og/{OG_IMAGES.get(path, 'home-2')}.jpg"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,7 +129,6 @@ def render(body, path, title, desc, active):
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 {THEME_INIT}
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
-<script src="/assets/fidget.js?v={ASSET_V}" defer></script>
 </head>
 <body>
 {header(active)}
@@ -162,21 +149,16 @@ def main():
     for name in ("_redirects", "_headers", "robots.txt", "favicon.ico", "apple-touch-icon.png", "site.webmanifest"):
         if (ROOT / name).exists():
             shutil.copy(ROOT / name, OUT / name)
+    for src, dest in FULL_PAGES.items():
+        (OUT / dest).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "pages" / src, OUT / dest)
+        print("built public/" + dest)
     for src, (path, title, desc, active) in PAGES.items():
         body = (ROOT / "pages" / src).read_text()
         dest = OUT / (path.strip("/") or "") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(body, path, title, desc, active))
         print("built", dest.relative_to(ROOT))
-    # Unlisted draft of the new one-page site at /preview/. A full HTML page with its own CSS:
-    # no shared header, no fidget toy, not in the nav, marked noindex.
-    (OUT / "preview").mkdir()
-    shutil.copy(ROOT / "pages" / "preview.html", OUT / "preview" / "index.html")
-    print("built public/preview/index.html")
-    # The resume page. Its PDF (assets/resume/) comes from the Word resume template, so remake it after any edit here.
-    (OUT / "preview" / "resume").mkdir()
-    shutil.copy(ROOT / "pages" / "preview-resume.html", OUT / "preview" / "resume" / "index.html")
-    print("built public/preview/resume/index.html")
 
 
 if __name__ == "__main__":

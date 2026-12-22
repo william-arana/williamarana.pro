@@ -75,7 +75,7 @@ img { max-width: 100%; }
 .brand { font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -.01em; margin-right: auto; display: flex; align-items: center; gap: 10px; }
 .brand::before { content: ""; width: 11px; height: 11px; background: var(--forest); border-radius: 2px; transform: rotate(45deg); }
 .nav { display: flex; gap: 2px; flex-wrap: wrap; }
-.nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: var(--r-sm); font-size: 15px; font-weight: 500; }
+.nav a { white-space: nowrap; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: var(--r-sm); font-size: 15px; font-weight: 500; }
 .nav a:hover { background: var(--shade); color: var(--ink); }
 .nav a[aria-current="page"] { color: var(--forest); background: var(--shade); font-weight: 700; }
 
@@ -285,7 +285,6 @@ a.phone:hover { transform: translateY(-3px); }
 .brand em { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.18em; color: var(--forest); letter-spacing: 0; margin-left: -1px; }
 .brand:hover em { color: var(--forest-deep); }
 
-/* Fidget toy */
 .site-header .wrap { position: relative; }
 .cog { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: var(--r-sm); cursor: pointer; transition: color .15s, border-color .15s; }
 .cog:hover, .cog[aria-expanded="true"] { color: var(--forest); border-color: var(--forest); }
@@ -307,20 +306,7 @@ a.phone:hover { transform: translateY(-3px); }
 .set-sep { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 10px; }
 .set-help { margin: 2px 0 0 24px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .settings-panel.toy-off .set-sub, .settings-panel.toy-off .set-row:not(:first-of-type), .settings-panel.toy-off .set-help { opacity: .45; }
-.fidget { position: fixed; left: 0; top: 0; z-index: 30; width: var(--fidget-size, 104px); height: var(--fidget-size, 104px); will-change: transform; touch-action: manipulation; }
-.fidget.is-free { touch-action: none; }
-.fidget.returning { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.fidget.is-off { display: none; }
-.fidget-toy { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(20, 40, 30, .16); cursor: pointer; transition: box-shadow .2s, transform .25s cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-.fidget.is-free .fidget-toy { cursor: grab; }
-.fidget-toy:hover { box-shadow: 0 8px 26px rgba(20, 40, 30, .24); }
-.fidget-toy:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
-.fidget.is-dragging .fidget-toy { cursor: grabbing; transform: scale(1.06); box-shadow: 0 14px 34px rgba(20, 40, 30, .28); }
-.fidget.pulse .fidget-toy { animation: fidget-pulse .4s cubic-bezier(.2,.8,.2,1); }
-@keyframes fidget-pulse { 0% { transform: scale(1); } 35% { transform: scale(.94); } 100% { transform: scale(1); } }
-.fidget-toy canvas { width: 100%; height: 100%; display: block; }
 @media (max-width: 640px) { .settings-panel { right: 12px; } }
-@media print { .fidget { display: none; } }
 
 /* Page swaps: a quiet hint while the next page loads */
 html.is-loading main { opacity: .55; transition: opacity .15s .1s; }
