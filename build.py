@@ -173,6 +173,10 @@ def main():
     (OUT / "preview").mkdir()
     shutil.copy(ROOT / "pages" / "preview.html", OUT / "preview" / "index.html")
     print("built public/preview/index.html")
+    # The resume page. Its PDF (assets/resume/) comes from the Word resume template, so remake it after any edit here.
+    (OUT / "preview" / "resume").mkdir()
+    shutil.copy(ROOT / "pages" / "preview-resume.html", OUT / "preview" / "resume" / "index.html")
+    print("built public/preview/resume/index.html")
 
 
 if __name__ == "__main__":
