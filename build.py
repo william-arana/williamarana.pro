@@ -168,6 +168,11 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(body, path, title, desc, active))
         print("built", dest.relative_to(ROOT))
+    # Unlisted draft of the new one-page site at /preview/. A full HTML page with its own CSS:
+    # no shared header, no fidget toy, not in the nav, marked noindex.
+    (OUT / "preview").mkdir()
+    shutil.copy(ROOT / "pages" / "preview.html", OUT / "preview" / "index.html")
+    print("built public/preview/index.html")
 
 
 if __name__ == "__main__":
