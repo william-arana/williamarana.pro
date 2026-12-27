@@ -1,0 +1,13 @@
+{
+  "name": "Tick tock metronome",
+  "short_name": "Tick tock",
+  "start_url": "/metronome/",
+  "scope": "/metronome/",
+  "display": "standalone",
+  "background_color": "#f7bd2f",
+  "theme_color": "#f7bd2f",
+  "icons": [
+    { "src": "/assets/icons/metronome-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/icons/metronome-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

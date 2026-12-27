@@ -95,3 +95,8 @@ Internal links don't reload the page. `assets/site.js` fetches the next page, sw
 ## Selekt Collection page
 
 The one place the site borrows another brand. `/selekt/` and the home page's 04 section use the label's oxblood `#4B1013`, blush `#EAD2CF` and the black bar from the SLKT mark. The bar runs across the hero and sits next to each section number. Pixel labels use Silkscreen and the hero uses Inter Tight 800, both self-hosted in `assets/showcase/selekt/` and only used on Selekt sections. Everything else (cream fade, shaded sections, cards, header, footer) stays the site's own. Say "a fair split" for artist pay, never a number. Track counts from his library are never shown.
+
+
+## Metronome
+
+`/metronome/` is a standalone tool with its own look: a yellow wall in light mode, deep plum in dark, following the device setting. It is a complete page (`pages/metronome.html`) with its own manifest and service worker, so it installs to a Home Screen and works offline.
