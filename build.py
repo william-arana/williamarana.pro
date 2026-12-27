@@ -28,6 +28,9 @@ NAV = [
 FULL_PAGES = {
     "index.html": "index.html",
     "resume.html": "resume/index.html",
+    "metronome.html": "metronome/index.html",
+    "metronome-sw.js": "metronome/sw.js",
+    "metronome.webmanifest": "metronome/app.webmanifest",
 }
 
 # source file in pages/  ->  (url path, <title>, meta description, active nav href)
